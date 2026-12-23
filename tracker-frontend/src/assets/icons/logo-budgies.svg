@@ -1,0 +1,10 @@
+<svg viewBox="0 0 320 80" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Budgies">
+  <g font-family="Inter, Arial, sans-serif">
+    <rect x="4" y="12" width="56" height="56" rx="14" fill="#14213D"></rect>
+    <path d="M20 52 L20 40" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"></path>
+    <path d="M32 52 L32 32" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"></path>
+    <path d="M44 52 L44 24" stroke="#FCA311" stroke-width="5" stroke-linecap="round"></path>
+    <circle cx="44" cy="24" r="9" fill="none" stroke="#FDC164" stroke-width="3"></circle>
+    <text x="76" y="53" font-size="40" font-weight="700" letter-spacing="-0.8" fill="#14213D">Budg<tspan fill="#FCA311">ies</tspan></text>
+  </g>
+</svg>

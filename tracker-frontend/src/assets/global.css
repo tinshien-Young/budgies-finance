@@ -1,0 +1,564 @@
+/*
+   Design tokens, typography, spacing, and shared minimalist primitives.
+   Components reference these tokens for a clean, unified UI.
+
+   Colour budget: brand hues belong on data, status, and at most one action per
+   screen. Chrome (nav, tabs, cards, borders) stays neutral.
+*/
+:root {
+  /* Core brand & neutral palette */
+  --brand-black: #0F172A;
+  --brand-navy: #14213D;
+  --brand-orange: #FCA311;
+  --brand-gray: #F8FAFC;
+  --brand-white: #FFFFFF;
+
+  /* Chart & data visualization series (minimalist, high-contrast) */
+  --brand-navy-light: #3B5998;
+  --chart-inflow: #0D9488;
+  --chart-outflow: #E11D48;
+  --chart-saved: #14213D;
+
+  /* Surface & text tokens */
+  --bg-color: #F8FAFC;
+  --surface-color: #FFFFFF;
+  --text-main: #0F172A;
+  --text-muted: #64748B;
+  --text-inverse: #FFFFFF;
+
+  /* Primary & accent interactive tokens */
+  --primary: #FCA311;
+  --primary-hover: #E59410;
+  --primary-contrast: #0F172A;
+
+  --accent: #14213D;
+  --accent-hover: #1E293B;
+
+  /* Semantic feedback. The -strong variants are the AA-safe text colours. */
+  --danger: #DC2626;
+  --danger-strong: #B91C1C;
+  --danger-surface: #FEF2F2;
+  --danger-border: #FECACA;
+  --success: #0D9488;
+  --success-strong: #0F766E;
+  --success-surface: #F0FDFA;
+  --success-border: #CCFBF1;
+  --warning: #B45309;
+  --warning-surface: #FFFBEB;
+  --warning-border: #FDE68A;
+
+  /* Minimalist borders & subtle elevation */
+  --border-color: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --shadow-card: none;
+  --shadow-overlay: 0 8px 24px rgba(15, 23, 42, 0.12);
+
+  /* Interaction states */
+  --hover-subtle: #F1F5F9;
+  --selected-surface: #F1F5F9;
+  --scrim: rgba(15, 23, 42, 0.40);
+  --ring-focus: 0 0 0 3px rgba(20, 33, 61, 0.18);
+
+  /* Public marketing/auth pages only — app screens keep colour off chrome */
+  --surface-translucent: rgba(255, 255, 255, 0.92);
+  --glow-primary: rgba(252, 163, 17, 0.10);
+  --shadow-primary: 0 1px 3px rgba(252, 163, 17, 0.25);
+  --shadow-primary-strong: 0 4px 12px rgba(252, 163, 17, 0.25);
+
+  /* Typography */
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-size-base: 14px;
+  --line-height-base: 1.55;
+
+  --text-xs: 0.6875rem;
+  --text-sm: 0.75rem;
+  --text-base: 0.8125rem;
+  --text-md: 0.875rem;
+  --text-lg: 1rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.75rem;
+
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Radii & spacing */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 999px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 18px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+
+  /* Control heights — one height per context */
+  --control-h-sm: 28px;
+  --control-h-md: 32px;
+  --control-h-lg: 38px;
+  --control-h-input: 38px;
+
+  /* Motion */
+  --transition-fast: 0.15s ease;
+
+  /* Layout */
+  --content-max-width: 1200px;
+  --nav-height: 56px;
+
+  /* App sidebar shell */
+  --sidebar-width: 236px;
+  --sidebar-width-collapsed: 64px;
+  --z-sidebar: 30;
+  --z-sidebar-backdrop: 25;
+}
+
+/* Global resets */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Figures: align digit for digit wherever numbers are compared */
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+td.num,
+th.num {
+  text-align: right;
+}
+
+/* Reusable minimalist card surface */
+.card-surface {
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+  box-shadow: var(--shadow-card);
+}
+
+/* Only things that genuinely float: modals, menus, popovers */
+.panel-float {
+  box-shadow: var(--shadow-overlay);
+}
+
+/* ------------------------------------------------------------------ *
+   Buttons
+
+   Height is authoritative — no vertical padding — so every control in a
+   row lines up. The variant names are in the base selector so existing
+   .btn-primary / .btn-secondary call sites need no markup change.
+ * ------------------------------------------------------------------ */
+.btn,
+.btn-primary,
+.btn-secondary,
+.btn-brand,
+.btn-ghost,
+.btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: var(--control-h-md);
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.btn > svg,
+.btn-primary > svg,
+.btn-secondary > svg,
+.btn-brand > svg,
+.btn-ghost > svg,
+.btn-danger > svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.btn:disabled,
+.btn-primary:disabled,
+.btn-secondary:disabled,
+.btn-brand:disabled,
+.btn-ghost:disabled,
+.btn-danger:disabled,
+.btn[aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn:focus-visible,
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible,
+.btn-brand:focus-visible,
+.btn-ghost:focus-visible,
+.btn-danger:focus-visible {
+  outline: none;
+  box-shadow: var(--ring-focus);
+}
+
+/* Sizes */
+.btn-sm {
+  height: var(--control-h-sm);
+  padding: 0 10px;
+  font-size: var(--text-sm);
+}
+
+.btn-md {
+  height: var(--control-h-md);
+  padding: 0 12px;
+  font-size: var(--text-base);
+}
+
+.btn-lg {
+  height: var(--control-h-lg);
+  padding: 0 16px;
+  font-size: var(--text-md);
+}
+
+.btn-sm > svg {
+  width: 14px;
+  height: 14px;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* Variants — flat fills, no transform or shadow on hover */
+.btn-primary {
+  color: var(--text-inverse);
+  background: var(--accent);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+/* The one orange action. At most one per screen. */
+.btn-brand {
+  color: var(--primary-contrast);
+  background: var(--primary);
+}
+
+.btn-brand:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+.btn-secondary {
+  color: var(--text-main);
+  background: var(--surface-color);
+  border-color: var(--border-strong);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--hover-subtle);
+}
+
+.btn-ghost {
+  color: var(--text-main);
+  background: transparent;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: var(--hover-subtle);
+}
+
+.btn-danger {
+  color: var(--danger-strong);
+  background: var(--danger-surface);
+  border-color: var(--danger-border);
+}
+
+.btn-danger:hover:not(:disabled) {
+  color: var(--text-inverse);
+  background: var(--danger);
+  border-color: var(--danger);
+}
+
+/* Text actions — no box */
+.btn-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: var(--control-h-sm);
+  padding: 0;
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.btn-link:hover:not(:disabled) {
+  color: var(--text-main);
+  text-decoration: underline;
+}
+
+.btn-link:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-link-strong {
+  color: var(--text-main);
+}
+
+.btn-link-danger {
+  color: var(--danger-strong);
+}
+
+.btn-link-danger:hover:not(:disabled) {
+  color: var(--danger);
+}
+
+/* Icon-only — square, on the same height family */
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-h-md);
+  height: var(--control-h-md);
+  padding: 0;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.btn-icon > svg {
+  width: 16px;
+  height: 16px;
+}
+
+.btn-icon:hover:not(:disabled) {
+  color: var(--text-main);
+  background: var(--hover-subtle);
+}
+
+.btn-icon:focus-visible {
+  outline: none;
+  box-shadow: var(--ring-focus);
+}
+
+.btn-icon:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-icon-sm {
+  width: var(--control-h-sm);
+  height: var(--control-h-sm);
+}
+
+.btn-icon-sm > svg {
+  width: 14px;
+  height: 14px;
+}
+
+.btn-icon-danger:hover:not(:disabled) {
+  color: var(--danger-strong);
+  background: var(--danger-surface);
+}
+
+/* The dismiss glyph in modals and banners */
+.btn-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-h-sm);
+  height: var(--control-h-sm);
+  padding: 0;
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: var(--text-xl);
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.btn-close:hover {
+  color: var(--text-main);
+  background: var(--hover-subtle);
+}
+
+/* Spacing between buttons lives on the row, never on the button */
+.btn-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+}
+
+.btn-row-end {
+  justify-content: flex-end;
+}
+
+/* ------------------------------------------------------------------ *
+   Segmented control — tabs, timeframe switches, filter pills.
+   The active state is a tone step, never a brand fill.
+ * ------------------------------------------------------------------ */
+.segmented {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+}
+
+.seg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: var(--control-h-sm);
+  padding: 0 12px;
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.seg-btn:hover:not(.active) {
+  color: var(--text-main);
+}
+
+.seg-btn.active {
+  color: var(--text-main);
+  background: var(--surface-color);
+}
+
+.seg-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--ring-focus);
+}
+
+.seg-btn > svg {
+  width: 14px;
+  height: 14px;
+}
+
+.seg-count {
+  min-width: 18px;
+  padding: 0 5px;
+  color: var(--text-muted);
+  background: var(--selected-surface);
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  text-align: center;
+}
+
+/* Page section shell */
+.section {
+  padding: clamp(48px, 6vw, 80px) var(--space-lg);
+}
+
+.section-inner {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 500ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    transition-delay: 0ms !important;
+  }
+}
+
+/* Shared form controls */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--text-muted);
+}
+
+.input-text,
+.input-select {
+  height: var(--control-h-input);
+  padding: 0 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-size: var(--text-md);
+  background-color: var(--surface-color);
+  color: var(--text-main);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.input-text:focus,
+.input-select:focus {
+  border-color: var(--accent);
+  box-shadow: var(--ring-focus);
+  outline: none;
+}
